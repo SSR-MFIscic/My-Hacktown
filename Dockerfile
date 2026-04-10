@@ -19,3 +19,4 @@ ENV NODE_ENV=production
 ENV PORT=3001
 
 CMD ["npx", "tsx", "server/index.ts"]
+# cache bust Fri Apr 10 10:11:40 UTC 2026
