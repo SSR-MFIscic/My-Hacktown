@@ -121,13 +121,28 @@ app.post("/api/ingest", async (req, res) => {
 // Serve frontend in production
 if (process.env.NODE_ENV === "production") {
   const distPath = path.join(process.cwd(), "dist");
+  // Ensure correct MIME types for media files
+  express.static.mime.define({
+    "video/mp4": ["mp4"],
+    "video/quicktime": ["mov"],
+    "audio/mp4": ["m4a"],
+    "audio/mpeg": ["mp3"],
+  });
   const fs = await import("fs");
   console.log("CWD:", process.cwd());
   console.log("distPath:", distPath);
   console.log("dist exists:", fs.existsSync(distPath));
   console.log("dist contents:", fs.existsSync(distPath) ? fs.readdirSync(distPath) : "NOT FOUND");
   console.log("Serving frontend from:", distPath);
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith(".mp4")) res.setHeader("Content-Type", "video/mp4");
+      if (filePath.endsWith(".mp3")) res.setHeader("Content-Type", "audio/mpeg");
+      if (filePath.endsWith(".m4a")) res.setHeader("Content-Type", "audio/mp4");
+      if (filePath.endsWith(".mov")) res.setHeader("Content-Type", "video/quicktime");
+      res.setHeader("Accept-Ranges", "bytes");
+    }
+  }));
   app.get("/{*path}", (req: any, res: any) => {
     if (!req.path.startsWith("/api")) {
       res.sendFile(path.join(distPath, "index.html"));
