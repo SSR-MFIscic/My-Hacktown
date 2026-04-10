@@ -1,0 +1,25 @@
+[build]
+  base = "."
+  command = "npm run build"
+  publish = "dist"
+
+[dev]
+  command = "vite"
+  targetPort = 5173
+  port = 3000
+  framework = "#custom"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

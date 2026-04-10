@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["nodejs_20", "python312", "python312Packages.pip"]
+
+[phases.install]
+cmds = ["npm install", "pip install gdown -q"]
+
+[phases.build]
+cmds = ["node scripts/download-assets.js && npm run build"]
+
+[start]
+cmd = "NODE_ENV=production tsx server/index.ts"
