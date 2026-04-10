@@ -121,13 +121,7 @@ app.post("/api/ingest", async (req, res) => {
 // Serve frontend in production
 if (process.env.NODE_ENV === "production") {
   const distPath = path.join(process.cwd(), "dist");
-  // Ensure correct MIME types for media files
-  express.static.mime.define({
-    "video/mp4": ["mp4"],
-    "video/quicktime": ["mov"],
-    "audio/mp4": ["m4a"],
-    "audio/mpeg": ["mp3"],
-  });
+
   const fs = await import("fs");
   console.log("CWD:", process.cwd());
   console.log("distPath:", distPath);
