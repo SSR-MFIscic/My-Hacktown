@@ -28,18 +28,3 @@ npm-debug.log*
 # TypeScript
 *.tsbuildinfo
 
-# Large media assets — downloaded automatically
-src/frontend/assets/PODCAST/
-src/frontend/assets/images/
-src/frontend/assets/main.mp4
-src/frontend/assets/.downloaded
-
-# Downloaded assets
-src/frontend/assets/PODCAST/
-src/frontend/assets/images/
-src/frontend/assets/*.mp4
-src/frontend/assets/*.mov
-src/frontend/assets/*.m4a
-src/frontend/assets/*.png
-src/frontend/assets/*.jpg
-src/frontend/assets/.downloaded
