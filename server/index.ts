@@ -121,6 +121,11 @@ app.post("/api/ingest", async (req, res) => {
 // Serve frontend in production
 if (process.env.NODE_ENV === "production") {
   const distPath = path.join(process.cwd(), "dist");
+  const fs = await import("fs");
+  console.log("CWD:", process.cwd());
+  console.log("distPath:", distPath);
+  console.log("dist exists:", fs.existsSync(distPath));
+  console.log("dist contents:", fs.existsSync(distPath) ? fs.readdirSync(distPath) : "NOT FOUND");
   console.log("Serving frontend from:", distPath);
   app.use(express.static(distPath));
   app.get("/{*path}", (req: any, res: any) => {
