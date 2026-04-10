@@ -120,10 +120,12 @@ app.post("/api/ingest", async (req, res) => {
 
 // Serve frontend in production
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../dist")));
+  const distPath = path.join(process.cwd(), "dist");
+  console.log("Serving frontend from:", distPath);
+  app.use(express.static(distPath));
   app.get("/{*path}", (req: any, res: any) => {
     if (!req.path.startsWith("/api")) {
-      res.sendFile(path.join(__dirname, "../dist/index.html"));
+      res.sendFile(path.join(distPath, "index.html"));
     }
   });
 }
