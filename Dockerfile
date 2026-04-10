@@ -1,22 +1,17 @@
 FROM node:20-slim
 
 RUN apt-get update && apt-get install -y \
-  python3 \
-  python3-pip \
-  unzip \
+  git \
   curl \
-  && pip3 install gdown --break-system-packages -q \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm install --omit=dev
 
 COPY . .
-
-RUN node scripts/download-assets.js && npm run build
 
 EXPOSE 3001
 
