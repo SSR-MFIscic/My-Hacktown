@@ -9,6 +9,7 @@ const FOLDERS = [
   { id: "1b_qpf62v5b7vf5Q-LF4piPfSVjZwacGv", name: "PODCAST" },
   { id: "10TmoE2kjuZ2Oak8J_HdMjOHAGtuxnpre",  name: "images"  },
   { id: "1zSqw4BKS0H0aqVhugvGy0u1LSCl9N3CU",  name: "extra"   },
+  { id: "13a2MW5UmXcwxAxxtmWj2P_tR98YSnihp",  name: "audio-objects" },
 ];
 
 if (existsSync(MARKER)) {
@@ -23,7 +24,7 @@ for (const folder of FOLDERS) {
   console.log(`📦 ${folder.name}`);
   try {
     execSync(
-      `gdown --folder "https://drive.google.com/drive/folders/${folder.id}" --output "${ASSETS_DIR}" --remaining-ok --no-check-certificate`,
+      `gdown --folder "https://drive.google.com/drive/folders/${folder.id}" --output "${ASSETS_DIR}" --no-check-certificate`,
       { stdio: "inherit" }
     );
     console.log(`✅ Done\n`);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Sidebar } from "../components/Sidebar";
 import { useTheme } from "../hooks/useTheme";
 import { usePersona } from "../hooks/usePersona";
@@ -13,17 +13,77 @@ import biliordinoImg from "../assets/OGG_Biliardino.png";
 import pennaImg from "../assets/OGG_PENNA.png";
 import testaImg from "../assets/OGG_TESTINA.png";
 
-const CARDS = [
-  { image: orologioImg, title: "L'orologio della scuola", description: orologio},
-  { image: pcImg, title: "Il PC", description: pc },
-  { image: chiesaImg, title: "Chiesa di Don Bosco", description: chiesa },
-  { image: zainoImg, title: "Lo zaino", description: zaino },
-  { image: mappaImg, title: "La mappa del mondo", description: mappa },
-  { image: biliordinoImg, title: "Il biliardino", description: biliardino },
-  { image: pennaImg, title: "La penna", description: penna },
-  { image: testaImg, title: "La testina", description: testa },
+import audioOrologio from "../assets/AUDIO_OROLOGIO.mp3";
+import audioPc from "../assets/AUDIO_PC.mp3";
+import audioChiesa from "../assets/AUDIO_CHIESA.mp3";
+import audioZaino from "../assets/AUDIO_ZAINO.mp3";
+import audioMappa from "../assets/AUDIO_MAPPA.mp3";
+import audioBiliardino from "../assets/AUDIO_BILIARDINO.mp3";
+import audioPenna from "../assets/AUDIO_PENNA.mp3";
+import audioTesta from "../assets/AUDIO_MANICHINO.mp3";
 
+const CARDS = [
+  { image: orologioImg, title: "L'orologio della scuola", description: orologio,   audio: audioOrologio   },
+  { image: pcImg,        title: "Il PC",                   description: pc,          audio: audioPc         },
+  { image: chiesaImg,    title: "Chiesa di Don Bosco",      description: chiesa,      audio: audioChiesa     },
+  { image: zainoImg,     title: "Lo zaino",                 description: zaino,       audio: audioZaino      },
+  { image: mappaImg,     title: "La mappa del mondo",       description: mappa,       audio: audioMappa      },
+  { image: biliordinoImg,title: "Il biliardino",            description: biliardino,  audio: audioBiliardino },
+  { image: pennaImg,     title: "La penna",                 description: penna,       audio: audioPenna      },
+  { image: testaImg,     title: "La testina",               description: testa,       audio: audioTesta      },
 ];
+
+function AudioButton({ src, accentColor }: { src: string; accentColor: string }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const toggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (playing) {
+      audio.pause();
+      audio.currentTime = 0;
+      setPlaying(false);
+    } else {
+      audio.play();
+      setPlaying(true);
+    }
+  };
+
+  return (
+    <>
+      <audio ref={audioRef} src={src} onEnded={() => setPlaying(false)} />
+      <button
+        onClick={toggle}
+        title={playing ? "Pausa audio" : "Ascolta descrizione"}
+        style={{
+          width: "36px", height: "36px", borderRadius: "50%",
+          border: `2px solid ${accentColor}`,
+          background: playing ? accentColor : "transparent",
+          color: playing ? "white" : accentColor,
+          cursor: "pointer", display: "flex", alignItems: "center",
+          justifyContent: "center", fontSize: "14px",
+          transition: "all 0.2s",
+          boxShadow: playing ? `0 0 12px ${accentColor}60` : "none",
+          flexShrink: 0,
+        }}
+        onMouseEnter={e => {
+          if (!playing) {
+            e.currentTarget.style.background = `${accentColor}20`;
+          }
+        }}
+        onMouseLeave={e => {
+          if (!playing) {
+            e.currentTarget.style.background = "transparent";
+          }
+        }}
+      >
+        {playing ? "■" : "▶"}
+      </button>
+    </>
+  );
+}
 
 export function ObjectsPage() {
   const { mode, toggle } = useTheme();
@@ -54,7 +114,6 @@ export function ObjectsPage() {
               <div key={i} onClick={() => setSelected(i)}
                 style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", cursor: "pointer" }}>
 
-                {/* circular image */}
                 <div style={{
                   width: "140px", height: "140px", borderRadius: "50%",
                   border: `3px solid ${border}`,
@@ -83,6 +142,9 @@ export function ObjectsPage() {
                 <p style={{ margin: 0, fontSize: "12px", fontWeight: 600, color: text, textAlign: "center", maxWidth: "120px", lineHeight: "1.4" }}>
                   {card.title}
                 </p>
+
+                {/* audio button on card */}
+                <AudioButton src={card.audio} accentColor={persona.accentColor} />
               </div>
             ))}
           </div>
@@ -96,7 +158,6 @@ export function ObjectsPage() {
           <div onClick={e => e.stopPropagation()}
             style={{ background: dark ? "#111118" : "#ffffff", borderRadius: "20px", border: `1px solid ${border}`, width: "100%", maxWidth: "720px", maxHeight: "88vh", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 32px 80px rgba(0,0,0,0.4)" }}>
 
-            {/* circular image in modal */}
             <div style={{ padding: "28px 0 16px", display: "flex", justifyContent: "center", position: "relative", background: dark ? "#0d0d14" : "#f8faff" }}>
               <div style={{ width: "120px", height: "120px", borderRadius: "50%", overflow: "hidden", border: `3px solid ${persona.accentColor}`, boxShadow: `0 0 0 4px ${persona.accentColor}20` }}>
                 <img src={selectedCard.image} alt={selectedCard.title}
@@ -107,7 +168,16 @@ export function ObjectsPage() {
             </div>
 
             <div style={{ padding: "20px 32px", overflowY: "auto", flex: 1 }}>
-              <h2 style={{ margin: "0 0 14px", fontSize: "20px", fontWeight: 700, color: text, textAlign: "center" }}>{selectedCard.title}</h2>
+              <h2 style={{ margin: "0 0 10px", fontSize: "20px", fontWeight: 700, color: text, textAlign: "center" }}>{selectedCard.title}</h2>
+
+              {/* audio button in modal */}
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "16px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 16px", borderRadius: "20px", background: dark ? "#1a1a2e" : "#f0f4ff", border: `1px solid ${dark ? "#2d2d4a" : "#dde3ff"}` }}>
+                  <AudioButton src={selectedCard.audio} accentColor={persona.accentColor} />
+                  <span style={{ fontSize: "12px", color: muted }}>Ascolta la descrizione</span>
+                </div>
+              </div>
+
               {selectedCard.description ? (
                 <p style={{ margin: 0, fontSize: "15px", color: dark ? "#9ca3af" : "#4b5563", lineHeight: "1.8" }}>{selectedCard.description}</p>
               ) : (
