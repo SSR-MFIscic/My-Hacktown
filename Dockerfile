@@ -16,6 +16,7 @@ COPY . .
 EXPOSE 3001
 
 ENV NODE_ENV=production
+ENV BUILD_DATE=20260424075734
 ENV PORT=3001
 
 CMD ["npx", "tsx", "server/index.ts"]
