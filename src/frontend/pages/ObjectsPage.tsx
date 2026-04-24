@@ -14,7 +14,7 @@ import pennaImg from "../assets/OGG_PENNA.png";
 import testaImg from "../assets/OGG_TESTINA.png";
 
 const CARDS = [
-  { image: orologioImg, title: "L'orologio della scuola", description: orologio },
+  { image: orologioImg, title: "L'orologio della scuola", description: orologio},
   { image: pcImg, title: "Il PC", description: pc },
   { image: chiesaImg, title: "Chiesa di Don Bosco", description: chiesa },
   { image: zainoImg, title: "Lo zaino", description: zaino },
