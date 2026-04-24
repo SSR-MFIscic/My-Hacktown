@@ -21,4 +21,4 @@ EXPOSE 3001
 ENV NODE_ENV=production
 ENV PORT=3001
 
-CMD ["npx", "tsx", "server/index.ts"]
+CMD ["npx", "tsx", "server/index.ts"]# bust Fri Apr 24 08:24:47 UTC 2026
