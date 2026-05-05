@@ -25,10 +25,10 @@ import Stud6 from "../assets/POD_STUD6.png";
 import Stud7 from "../assets/POD_STUD7.png";
 
 const VIDEOS = [
-  { src: GraficaVideo, title: "Interrogazione grafica", guest: "Classe" },
-  { src: RosasstellaVideo, title: "Intervista Rosasstella", guest: "Rosasstella" },
   { src: PresideVideo, title: "Intervista Preside", guest: "Preside" },
-  { src: SuoraVideo, title: "Intervista Suora", guest: "Suora" },
+  { src: GraficaVideo, title: "Professoressa", guest: "Professoressa"},
+  { src: RosasstellaVideo, title: "Coordinatrice del Corso", guest: "Coordinatrice del Corso" },
+  { src: SuoraVideo, title: "Intervista Suora", guest: "Suor Anna" },
 ];
 
 const AUDIOS = [

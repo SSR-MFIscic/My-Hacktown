@@ -77,7 +77,7 @@ export function OverviewPage() {
         <div style={{ background: dark ? "#0d0d18" : "#eef2ff", borderBottom: `1px solid ${border}`, position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", top: "-60px", right: "-60px", width: "300px", height: "300px", borderRadius: "50%", background: `${persona.accentColor}15`, filter: "blur(60px)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", bottom: "-40px", left: "20%", width: "200px", height: "200px", borderRadius: "50%", background: "#8b5cf620", filter: "blur(40px)", pointerEvents: "none" }} />
-
+          
           <div style={{ position: "relative" }}>
             <img src={homepageTitolo} alt={persona.name}
               style={{ width: "100%", objectFit: "contain", display: "block" }} />
@@ -88,7 +88,6 @@ export function OverviewPage() {
             </div>
           </div>
         </div>
-
         {/* main video */}
         <div style={{ maxWidth: "760px", margin: "0 auto", padding: "48px 48px 60px" }}>
           <div style={{ marginBottom: "16px" }}>
@@ -97,7 +96,6 @@ export function OverviewPage() {
           </div>
           <VideoCard src={MainVideo} title="" dark={dark} accent={persona.accentColor} />
         </div>
-
       </div>
     </div>
   );
